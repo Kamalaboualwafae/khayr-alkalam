@@ -68,6 +68,44 @@ main{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:c
   .link{min-height:50px;font-size:18px;}
   .links{gap:9px;}
 }
+
+/* ---- download section ---- */
+.dl{width:100%;max-width:430px;margin-top:clamp(8px,1.8vh,18px);display:flex;flex-direction:column;gap:clamp(10px,1.4vh,13px);text-align:right;}
+.dl-h{margin:0;padding:0 4px;font-size:15px;font-weight:400;color:#9fbfc8;letter-spacing:.02em;}
+.dl-rule{height:1px;background:linear-gradient(90deg,transparent,rgba(170,216,227,.22),transparent);}
+.cards{display:flex;flex-direction:column;gap:clamp(10px,1.4vh,13px);}
+.card{display:flex;flex-direction:column;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));}
+.card .top{display:flex;align-items:flex-start;gap:12px;}
+.card .cic{display:flex;flex:none;width:22px;height:22px;margin-top:4px;color:#cfe4e9;opacity:.9;}
+.card .cic svg{width:22px;height:22px;display:block;}
+.card .tx{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.card .cnm{font-size:18px;line-height:1.4;color:var(--ink);}
+.card .cds{font-size:14.5px;line-height:1.65;color:var(--muted);}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.card .sz{font-size:13.5px;color:#93b3bd;white-space:nowrap;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;
+  border:1px solid rgba(170,216,227,.30);border-radius:12px;background:rgba(170,216,227,.10);
+  color:var(--ink);text-decoration:none;font-size:16px;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;}
+.btn:hover,.btn:focus-visible{background:rgba(170,216,227,.18);border-color:rgba(170,216,227,.5);transform:translateY(-1px);outline:none;}
+.btn:focus-visible{box-shadow:0 0 0 2px rgba(170,216,227,.5);}
+.btn svg{width:16px;height:16px;display:block;flex:none;}
+.soon{opacity:.6;}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;
+  border:1px dashed rgba(170,216,227,.28);border-radius:12px;font-size:15px;color:#a9c6cf;}
+@media (prefers-reduced-motion:reduce){.btn{transition:none;}}
+@media (min-width:720px){
+  .dl{max-width:440px;}
+  .card .cnm{font-size:19px;}
+  .card .cds{font-size:15px;}
+}
+@media (max-height:720px){
+  .card{padding:12px 14px;gap:10px;}
+  .card .cnm{font-size:17px;}
+  .card .cds{font-size:14px;}
+  .btn,.chip{min-height:38px;font-size:15px;}
+}
 </style>
 </head>
 <body>
@@ -152,6 +190,41 @@ main{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:c
       <span class="nm">إنستغرام</span>
     </a>
   </nav>
+
+  <section class="dl" aria-labelledby="dl-h">
+    <div class="dl-rule" aria-hidden="true"></div>
+    <h2 class="dl-h" id="dl-h">تطبيقات خير الكلام</h2>
+    <div class="cards">
+    <article class="card">
+      <div class="top">
+        <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.8h6.2c1 0 1.8.8 1.8 1.8v13.2c0-.9-.8-1.6-1.8-1.6H4z"/><path d="M20 4.8h-6.2c-1 0-1.8.8-1.8 1.8v13.2c0-.9.8-1.6 1.8-1.6H20z"/></svg></span>
+        <span class="tx"><span class="cnm">تطبيق القرآن الكريم</span><span class="cds">المصحاف كامل: ٦٢٣٦ آية بالصوت والرسم العثماني، ويقرا بلا إنترنت.</span></span>
+      </div>
+      <div class="foot"><span class="sz">APK · ١٫٣ ميغا</span><a class="btn" href="https://github.com/Kamalaboualwafae/khayr-alkalam/releases/download/downloads-v1/Quran-4.0.7.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>تحميل</a></div>
+    </article>
+    <article class="card">
+      <div class="top">
+        <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-1.6-1.6-4-2.3-6.2-2.3v13c2.2 0 4.6.7 6.2 2.3 1.6-1.6 4-2.3 6.2-2.3v-13c-2.2 0-4.6.7-6.2 2.3z"/><path d="M12 6.5v13"/></svg></span>
+        <span class="tx"><span class="cnm">تطبيق قصص الأنبياء</span><span class="cds">٢٥ نبيًا مرتبين حسب الزمان، مع الآيات والصوت.</span></span>
+      </div>
+      <div class="foot"><span class="sz">APK · ١٫٦ ميغا</span><a class="btn" href="https://github.com/Kamalaboualwafae/khayr-alkalam/releases/download/downloads-v1/Qisas-al-Anbiya-v1.4.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>تحميل</a></div>
+    </article>
+    <article class="card">
+      <div class="top">
+        <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.4c-.9 0-1.6.7-1.6 1.6v13.8c0 .9.7 1.6 1.6 1.6h9.2c.9 0 1.6-.7 1.6-1.6V7.9z"/><path d="M14 3.5v4.4h4.2"/><path d="M9 13h6M9 16.2h4.4"/></svg></span>
+        <span class="tx"><span class="cnm">كتاب قصص الأنبياء (PDF)</span><span class="cds">نسخة مصممة للقراءة والطباعة.</span></span>
+      </div>
+      <div class="foot"><span class="sz">PDF · ٤٫٣ ميغا</span><a class="btn" href="https://github.com/Kamalaboualwafae/khayr-alkalam/releases/download/downloads-v1/Qisas-al-Anbiya.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>تحميل</a></div>
+    </article>
+    <article class="card soon">
+      <div class="top">
+        <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.4c-.9 0-1.6.7-1.6 1.6v13.8c0 .9.7 1.6 1.6 1.6h9.2c.9 0 1.6-.7 1.6-1.6V7.9z"/><path d="M14 3.5v4.4h4.2"/><path d="M9 13h6M9 16.2h4.4"/></svg></span>
+        <span class="tx"><span class="cnm">كتاب القرآن الكريم (PDF)</span><span class="cds">نسخة مدققة، كتوصل قريبا إن شاء الله.</span></span>
+      </div>
+      <div class="foot"><span class="sz">PDF</span><span class="chip">قريبا</span></div>
+    </article>
+    </div>
+  </section>
 </main>
 
 <div class="dome" aria-hidden="true">
