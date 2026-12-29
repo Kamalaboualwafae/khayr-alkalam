@@ -126,27 +126,13 @@ button.chip{font:inherit;background:transparent;cursor:pointer}
 .steps li{display:flex;align-items:flex-start;gap:11px;font-size:14.5px;line-height:1.65;color:var(--muted)}
 .steps .n{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
   border:1px solid rgba(170,216,227,.28);background:rgba(170,216,227,.10);color:var(--ink);font-size:12.5px;line-height:1;margin-top:1px}
-.tb{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 16px 14px;border:1px solid var(--line);border-radius:16px;
-  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}
-.tb-btn{position:relative;width:150px;height:150px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;
-  -webkit-tap-highlight-color:transparent;transition:transform .12s ease}
-.tb-btn:active{transform:scale(.97)}
-.tb-btn:focus-visible{outline:2px solid rgba(170,216,227,.55);outline-offset:6px}
-.tb-btn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.tb-track{fill:none;stroke:rgba(170,216,227,.16);stroke-width:4}
-.tb-bar{fill:none;stroke:#9fd6e3;stroke-width:4;stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;transition:stroke-dashoffset .3s ease}
-.tb-n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:46px;line-height:1;color:var(--ink);
-  text-shadow:0 0 26px rgba(140,215,230,.35)}
-.tb-btn.done .tb-n{color:#c6f2ff}
-.tb-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
-.tb-hint{font-size:13px;color:#93b3bd;text-align:center}
-.foot{margin-top:clamp(14px,2vh,22px);padding-top:14px;border-top:1px solid rgba(170,216,227,.12);width:100%;max-width:430px;
+.pagefoot{margin-top:clamp(14px,2vh,22px);padding-top:14px;border-top:1px solid rgba(170,216,227,.12);width:100%;max-width:430px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#8fadb6}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:9;padding:10px 18px;border-radius:999px;
   background:rgba(6,28,35,.94);border:1px solid rgba(170,216,227,.28);color:var(--ink);font-size:14px;opacity:0;pointer-events:none;
   transition:opacity .25s ease,transform .25s ease;max-width:80vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media (min-width:720px){.foot{max-width:440px}.steps li{font-size:15px}}
+@media (min-width:720px){.pagefoot{max-width:440px}.steps li{font-size:15px}}
 </style>
 </head>
 <body>
@@ -284,25 +270,7 @@ button.chip{font:inherit;background:transparent;cursor:pointer}
     </ol>
   </section>
 
-  <section class="dl reveal" aria-labelledby="tb-h">
-    <div class="dl-rule" aria-hidden="true"></div>
-    <h2 class="dl-h" id="tb-h">سبحة</h2>
-    <div class="tb">
-      <button class="tb-btn" id="tb" type="button" aria-label="زيد فالتسبيح">
-        <svg viewBox="0 0 150 150" aria-hidden="true">
-          <circle class="tb-track" cx="75" cy="75" r="70"/>
-          <circle class="tb-bar" id="tb-bar" cx="75" cy="75" r="70"/>
-        </svg>
-        <span class="tb-n" id="tb-n">٠</span>
-      </button>
-      <div class="tb-foot">
-        <span class="tb-hint" id="tb-hint">دوس على الدائرة باش تعدّ</span>
-        <button class="chip" id="tb-reset" type="button">تصفير</button>
-      </div>
-    </div>
-  </section>
-
-  <footer class="foot">
+  <footer class="pagefoot">
     <button class="chip" id="share" type="button">شارك الصفحة</button>
     <span>خير الكلام · ٢٠٢٦</span>
   </footer>
@@ -367,24 +335,6 @@ button.chip{font:inherit;background:transparent;cursor:pointer}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:.06});
     els.forEach(function(el){io.observe(el);});
   }else{els.forEach(function(el){el.classList.add('in');});}
-
-  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
-
-  var toastEl=document.getElementById('toast'),tt;
-  function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on');},2200);}
-
-  var KEY='khayr_tasbih',n=parseInt(localStorage.getItem(KEY)||'0',10)||0,TARGET=33,C=440;
-  var btn=document.getElementById('tb'),num=document.getElementById('tb-n'),bar=document.getElementById('tb-bar'),hint=document.getElementById('tb-hint');
-  function draw(){
-    num.textContent=ar(n);
-    var step=n%TARGET,p=step/TARGET;
-    bar.style.strokeDashoffset=String(C-C*p);
-    btn.classList.toggle('done',step===0&&n>0);
-    hint.textContent = n===0 ? 'دوس على الدائرة باش تعدّ' : (step===0 ? 'تمّت '+ar(n)+' تسبيحة' : 'باقي '+ar(TARGET-step)+' على ٣٣');
-  }
-  btn.addEventListener('click',function(){n++;try{localStorage.setItem(KEY,String(n));}catch(e){}draw();if(navigator.vibrate){navigator.vibrate(8);}});
-  document.getElementById('tb-reset').addEventListener('click',function(){n=0;try{localStorage.setItem(KEY,'0');}catch(e){}draw();toast('تصفّرت السبحة');});
-  draw();
 
   document.getElementById('share').addEventListener('click',function(){
     var url=location.href.split('?')[0];
