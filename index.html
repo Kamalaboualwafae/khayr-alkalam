@@ -12,7 +12,12 @@
 <meta property="og:description" content="قصص الأنبياء عليهم السلام كما جاءت في القرآن الكريم. آيات بالرسم العثماني، و راوي كيحكي القصة، بجودة عالية.">
 <meta property="og:url" content="https://kamalaboualwafae.github.io/khayr-alkalam/">
 <meta property="og:locale" content="ar_AR">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://kamalaboualwafae.github.io/khayr-alkalam/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="خير الكلام">
+<meta name="twitter:image" content="https://kamalaboualwafae.github.io/khayr-alkalam/og.png">
 <meta name="twitter:title" content="خير الكلام">
 <meta name="twitter:description" content="قصص الأنبياء عليهم السلام كما جاءت في القرآن الكريم. آيات بالرسم العثماني، و راوي كيحكي القصة، بجودة عالية.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23031a20'/%3E%3Cpath d='M8 22V12c0-1 1-2 2-2s2 1 2 2v4h4v-4c0-1 1-2 2-2s2 1 2 2v10' fill='none' stroke='%23dceef2' stroke-width='1.3'/%3E%3C/svg%3E">
@@ -107,6 +112,41 @@ main{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:c
   .card .cds{font-size:14px;}
   .btn,.chip{min-height:38px;font-size:15px;}
 }
+
+/* ---- polish (2026-12-29) ---- */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@keyframes twinkle{0%,100%{opacity:.16}50%{opacity:.7}}
+.stars circle{animation:twinkle 7s ease-in-out infinite}
+.stars circle:nth-child(2n){animation-duration:9.5s;animation-delay:-2s}
+.stars circle:nth-child(3n){animation-duration:12s;animation-delay:-5s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.stars circle{animation:none}}
+button.chip{font:inherit;background:transparent;cursor:pointer}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;text-align:right}
+.steps li{display:flex;align-items:flex-start;gap:11px;font-size:14.5px;line-height:1.65;color:var(--muted)}
+.steps .n{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+  border:1px solid rgba(170,216,227,.28);background:rgba(170,216,227,.10);color:var(--ink);font-size:12.5px;line-height:1;margin-top:1px}
+.tb{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 16px 14px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}
+.tb-btn{position:relative;width:150px;height:150px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+.tb-btn:active{transform:scale(.97)}
+.tb-btn:focus-visible{outline:2px solid rgba(170,216,227,.55);outline-offset:6px}
+.tb-btn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tb-track{fill:none;stroke:rgba(170,216,227,.16);stroke-width:4}
+.tb-bar{fill:none;stroke:#9fd6e3;stroke-width:4;stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;transition:stroke-dashoffset .3s ease}
+.tb-n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:46px;line-height:1;color:var(--ink);
+  text-shadow:0 0 26px rgba(140,215,230,.35)}
+.tb-btn.done .tb-n{color:#c6f2ff}
+.tb-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.tb-hint{font-size:13px;color:#93b3bd;text-align:center}
+.foot{margin-top:clamp(14px,2vh,22px);padding-top:14px;border-top:1px solid rgba(170,216,227,.12);width:100%;max-width:430px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#8fadb6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:9;padding:10px 18px;border-radius:999px;
+  background:rgba(6,28,35,.94);border:1px solid rgba(170,216,227,.28);color:var(--ink);font-size:14px;opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;max-width:80vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:720px){.foot{max-width:440px}.steps li{font-size:15px}}
 </style>
 </head>
 <body>
@@ -171,13 +211,13 @@ main{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:c
 <main>
   <h1 class="wordmark">خير الكلام</h1>
 
-  <p class="desc">
+  <p class="desc reveal">
     <span>قصص الأنبياء عليهم السلام كما جاءت في القرآن الكريم.</span>
     <span>آيات بالرسم العثماني، و راوي كيحكي القصة، بجودة عالية.</span>
     <span>حلقة جديدة كل يوم إن شاء الله.</span>
   </p>
 
-  <nav class="links" aria-label="الحسابات">
+  <nav class="links reveal" aria-label="الحسابات">
     <a class="link" href="https://www.tiktok.com/@al_moemine" target="_blank" rel="noopener noreferrer">
       <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.53 0h3.91c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
       <span class="nm">تيك توك</span>
@@ -192,7 +232,7 @@ main{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:c
     </a>
   </nav>
 
-  <section class="dl" aria-labelledby="dl-h">
+  <section class="dl reveal" aria-labelledby="dl-h">
     <div class="dl-rule" aria-hidden="true"></div>
     <h2 class="dl-h" id="dl-h">تطبيقات خير الكلام</h2>
     <div class="cards">
@@ -202,6 +242,13 @@ main{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:c
         <span class="tx"><span class="cnm">تطبيق القرآن الكريم</span><span class="cds">المصحف كامل: ٦٢٣٦ آية بالرسم العثماني. القراءة تعمل بدون إنترنت، والتلاوة تُنزَّل من داخل التطبيق.</span></span>
       </div>
       <div class="foot"><span class="sz">APK · ١٫٣ ميغا</span><a class="btn" href="https://github.com/Kamalaboualwafae/khayr-alkalam/releases/download/downloads-v1/Quran-4.0.7.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>تحميل</a></div>
+    </article>
+    <article class="card">
+      <div class="top">
+        <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.3A8.6 8.6 0 1 1 9.9 3.4a6.7 6.7 0 0 0 10.7 10.9z"/></svg></span>
+        <span class="tx"><span class="cnm">تطبيق الأذكار</span><span class="cds">أذكار الصباح والمساء والنوم والسفر والأدعية، مع مواقيت الصلاة وتذكير بالأذكار. يعمل بلا إنترنت.</span></span>
+      </div>
+      <div class="foot"><span class="sz">APK · ١٫٠ ميغا</span><a class="btn" href="https://github.com/Kamalaboualwafae/adhkar/releases/download/v1.2/adhkar-v1.2.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>تحميل</a></div>
     </article>
     <article class="card">
       <div class="top">
@@ -226,6 +273,39 @@ main{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:c
     </article>
     </div>
   </section>
+
+  <section class="dl reveal" aria-labelledby="how-h">
+    <div class="dl-rule" aria-hidden="true"></div>
+    <h2 class="dl-h" id="how-h">كيفاش تنصّب التطبيق</h2>
+    <ol class="steps">
+      <li><span class="n">١</span><span>حمّل ملف APK من فوق.</span></li>
+      <li><span class="n">٢</span><span>إلا طلب منك التيليفون يسمح بالتنصيب من المتصفح، سمح ليه.</span></li>
+      <li><span class="n">٣</span><span>حل التطبيق، وصافي. كل شي كيخدم بلا إنترنت وبلا إعلانات.</span></li>
+    </ol>
+  </section>
+
+  <section class="dl reveal" aria-labelledby="tb-h">
+    <div class="dl-rule" aria-hidden="true"></div>
+    <h2 class="dl-h" id="tb-h">سبحة</h2>
+    <div class="tb">
+      <button class="tb-btn" id="tb" type="button" aria-label="زيد فالتسبيح">
+        <svg viewBox="0 0 150 150" aria-hidden="true">
+          <circle class="tb-track" cx="75" cy="75" r="70"/>
+          <circle class="tb-bar" id="tb-bar" cx="75" cy="75" r="70"/>
+        </svg>
+        <span class="tb-n" id="tb-n">٠</span>
+      </button>
+      <div class="tb-foot">
+        <span class="tb-hint" id="tb-hint">دوس على الدائرة باش تعدّ</span>
+        <button class="chip" id="tb-reset" type="button">تصفير</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <button class="chip" id="share" type="button">شارك الصفحة</button>
+    <span>خير الكلام · ٢٠٢٦</span>
+  </footer>
 </main>
 
 <div class="dome" aria-hidden="true">
@@ -279,5 +359,40 @@ main{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:c
   <rect x="0" y="0" width="1200" height="520" fill="url(#veil)"/>
 </svg>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:.06});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add('in');});}
+
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+
+  var toastEl=document.getElementById('toast'),tt;
+  function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on');},2200);}
+
+  var KEY='khayr_tasbih',n=parseInt(localStorage.getItem(KEY)||'0',10)||0,TARGET=33,C=440;
+  var btn=document.getElementById('tb'),num=document.getElementById('tb-n'),bar=document.getElementById('tb-bar'),hint=document.getElementById('tb-hint');
+  function draw(){
+    num.textContent=ar(n);
+    var step=n%TARGET,p=step/TARGET;
+    bar.style.strokeDashoffset=String(C-C*p);
+    btn.classList.toggle('done',step===0&&n>0);
+    hint.textContent = n===0 ? 'دوس على الدائرة باش تعدّ' : (step===0 ? 'تمّت '+ar(n)+' تسبيحة' : 'باقي '+ar(TARGET-step)+' على ٣٣');
+  }
+  btn.addEventListener('click',function(){n++;try{localStorage.setItem(KEY,String(n));}catch(e){}draw();if(navigator.vibrate){navigator.vibrate(8);}});
+  document.getElementById('tb-reset').addEventListener('click',function(){n=0;try{localStorage.setItem(KEY,'0');}catch(e){}draw();toast('تصفّرت السبحة');});
+  draw();
+
+  document.getElementById('share').addEventListener('click',function(){
+    var url=location.href.split('?')[0];
+    if(navigator.share){navigator.share({title:'خير الكلام',text:'قصص الأنبياء كما جاءت في القرآن الكريم',url:url}).catch(function(){});return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('تنسخ الرابط');}).catch(function(){toast(url);});return;}
+    toast(url);
+  });
+})();
+</script>
 </body>
 </html>
